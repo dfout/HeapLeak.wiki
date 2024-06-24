@@ -1,19 +1,19 @@
-Questions
-Users should be able to view all questions asked.
-Users should be able to create a new question.
-Users should be able to update questions they created.
-Users should be able to delete questions they created.
+## Questions
+* Users should be able to view all questions asked.
+* Users should be able to create a new question.
+* Users should be able to update questions they created.
+* Users should be able to delete questions they created.
 
-Answers/Comments
-Users should be able to view all comments on a question.
-Users should be able to create new comments on a question.
-Users should be able to update their comments.
-Users should be able to delete their comments.
+## Answers/Comments
+* Users should be able to view all comments on a question.
+* Users should be able to create new comments on a question.
+* Users should be able to update their comments.
+* Users should be able to delete their comments.
 
-Follow/Save for Later
-Users should be able to view all of their saved questions.
-Users should be able to save a question for later.
-Users should be able to remove a question from their saved questions.
+## Follow/Save for Later
+* Users should be able to view all of their saved questions.
+* Users should be able to save a question for later.
+* Users should be able to remove a question from their saved questions.
 
 Topics/Tags
 Users should be able to view all topics/tags on a question.

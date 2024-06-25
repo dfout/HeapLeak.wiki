@@ -1,11 +1,18 @@
+## Sign Up, Login, and Logout
+* Guests should be able to make accounts and become Users
+* Returning Users should be able to log into their accounts when returning if they signed out last
+* Users are direct to their home page, displaying their questions and each questions most recent answer
+* Logged out Users go to the home page with several recent questions
+* Guests can't use certain features without being logged in
+
 ## Questions
-* Users should be able to view all questions asked.
+* Users and Guests should be able to view all questions asked.
 * Users should be able to create a new question.
 * Users should be able to update questions they created.
 * Users should be able to delete questions they created.
 
 ## Answers/Comments
-* Users should be able to view all comments on a question.
+* Users and Guests should be able to view all comments on a question.
 * Users should be able to create new comments on a question.
 * Users should be able to update their comments.
 * Users should be able to delete their comments.

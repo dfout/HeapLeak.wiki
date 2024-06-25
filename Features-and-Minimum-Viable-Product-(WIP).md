@@ -1,9 +1,9 @@
 ## Sign Up, Login, Logout, and Demo User Login
-* Guests should be able to make accounts and become Users
-* Returning Users should be able to log into their accounts when returning if they signed out last
-* Users are direct to their home page, displaying their questions and each questions most recent answer
-* Logged out Users go to the home page with several recent questions
-* Guests can't use certain features without being logged in
+* Guests should be able to make accounts and become users of the site
+* Returning users should be able to log into their accounts when returning if they signed out in their last session
+* Once logged-in, users are directed to their home page, displaying their questions and each questions most recent answer
+* Once logged-out, users go to the home page that displays several recent questions
+* Guests cannot use certain features such as posting a question or an answer without being logged in
 
 ## Questions
 * Users and Guests should be able to view all questions asked.

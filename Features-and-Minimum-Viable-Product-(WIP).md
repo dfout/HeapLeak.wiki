@@ -1,4 +1,4 @@
-## Sign Up, Login, and Logout
+## Sign Up, Login, Logout, and Demo User Login
 * Guests should be able to make accounts and become Users
 * Returning Users should be able to log into their accounts when returning if they signed out last
 * Users are direct to their home page, displaying their questions and each questions most recent answer

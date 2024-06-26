@@ -15,7 +15,7 @@
 * Require Authentication: False
 * REQUEST
     * Method: GET
-    * URL: /question
+    * URL: /questions
     * Body: None
 
 ### GET A QUESTION
@@ -23,7 +23,7 @@
 * Require Authentication: False
 * REQUEST
     * Method: GET
-    * URL: /question/:questionId
+    * URL: /questions/:questionId
     * Body: None
 
 ### POST A QUESTION
@@ -32,7 +32,7 @@
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: POST
-    * URL: /question/add
+    * URL: /questions
     * Body: None
 
 ### UPDATE A QUESTION
@@ -40,8 +40,8 @@
 * Require Authentication: True
 * Requires Proper Authorization: Must be owner of a question
 * REQUEST
-    * Method: PATCH
-    * URL: /question/:questionId
+    * Method: PUT
+    * URL: /questions/:questionId
     * Body: None
 
 ### DELETE A QUESTION
@@ -60,7 +60,7 @@
 * Require Authentication: false
 * REQUEST
     * Method: GET
-    * URL: /questions/:questionId/answer
+    * URL: /questions/:questionId/answers
     * Body: None
 
 ### POST A ANSWER
@@ -69,22 +69,22 @@
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: POST
-    * URL: /questions/:questionId/answer/new
+    * URL: /questions/:questionId/answers
     * Body: None
 
 ### UPDATE A ANSWER
 
 * Require Authentication: True
-* Requires Proper Authorization: Must be logged in
+* Requires Proper Authorization: Must be owner of the answer
 * REQUEST
     * Method: PUT
-    * URL: /answer/:answerId
+    * URL: /answers/:answerId
     * Body: None
 
 ### DELETE A ANSWER
 
 * Require Authentication: True
-* Requires Proper Authorization: Must be logged in
+* Requires Proper Authorization: Must be owner of the answer
 * REQUEST
     * Method: DELETE
     * URL: /answer/:answerId
@@ -120,7 +120,7 @@
 * Requires Proper Authorization:
 * REQUEST
     * Method: POST
-    * URL: /saves/:userId/add/:postId
+    * URL: /saves/:userId/:postId
     * Body: None
 
 * RESPONSE
@@ -146,6 +146,9 @@
 * Require Authentication: True
 * Requires Proper Authorization: Owner of the post
 * REQUEST
+    * Method: DELETE
+    * URL: /saves/:userId/:postId
+    * Body: None
 
 ## TOPICS
 
@@ -154,15 +157,24 @@
 * Require Authentication: True
 * Requires Proper Authorization: Owner of the post
 * REQUEST
+    * Method: GET
+    * URL: /questions/:questionId/tags
+    * Body: None
 
 ### ADD TAGS TO A POST
 
 * Require Authentication: True
 * Requires Proper Authorization: Owner of the post
 * REQUEST
+    * Method: POST
+    * URL: /questions/:questionId/tags
+    * Body: None
 
 ### REMOVE A TAG FROM A POST
 
 * Require Authentication: True
 * Requires Proper Authorization: Owner of the post
 * REQUEST
+    * Method: DELETE
+    * URL: /questions/:questionId/tags
+    * Body: None

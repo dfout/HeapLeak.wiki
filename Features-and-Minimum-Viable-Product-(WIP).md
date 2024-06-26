@@ -1,4 +1,4 @@
-Heap Link is a humble clone of the legendary StackOverflow, built and maintained by Kyle Flores, Drew Fout, Syed Zaidi, and Zach Gold
+HeapLeak is a humble clone of the legendary StackOverflow, built and maintained by Kyle Flores, Drew Fout, Syed Zaidi, and Zach Gold
 
 ## Sign Up, Login, Logout, and Demo User Login
 * Guests should be able to make accounts and become users of the site

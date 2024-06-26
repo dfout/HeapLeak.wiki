@@ -98,7 +98,7 @@
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: GET
-    * URL: /saves/:userId
+    * URL: /saves
     * Body: None
 * RESPONSE
     ```json
@@ -120,7 +120,7 @@
 * Requires Proper Authorization:
 * REQUEST
     * Method: POST
-    * URL: /saves/:userId/:postId
+    * URL: /saves/:postId
     * Body: None
 
 * RESPONSE
@@ -147,7 +147,7 @@
 * Requires Proper Authorization: Owner of the post
 * REQUEST
     * Method: DELETE
-    * URL: /saves/:userId/:postId
+    * URL: /saves/:postId
     * Body: None
 
 ## TOPICS

@@ -1,12 +1,8 @@
 # HeapLeak
 
 ## Database Schema Design
-
+![Screenshot 2024-06-26 at 18 14 24](https://github.com/dfout/HeapLeak/assets/140226222/84cd52f5-e52f-40ee-98f4-e0f928b486b2)
 ## API Documentation
-
-## USER AUTHENTICATION
-
-### USER AUTH HERE
 
 ## QUESTIONS
 
@@ -15,34 +11,119 @@
 * Require Authentication: False
 * REQUEST
     * Method: GET
-    * URL: /questions
+    * URL: /api/questions
     * Body: None
+
+* RESPONSE
+    ```json
+    {
+        "Questions":[
+            {
+                "id": 1,
+                "title":"Hello Workd!",
+                "body":"How would I fix this typo?"
+            }
+        ]
+    }
+    ```
 
 ### GET A QUESTION
 
 * Require Authentication: False
 * REQUEST
     * Method: GET
-    * URL: /questions/:questionId
+    * URL: /api/questions/:questionId
     * Body: None
-
+* RESPONSE
+    * Successful
+    ```json
+    {
+        "Question":{
+                "id": 1,
+                "title":"Hello Workd!",
+                "body":"How would I fix this typo?",
+                "ownerId":""
+            }
+    }
+    ```
+    * Does not exist
+    ```json
+    {
+        "Question":null
+    }
+    ```
 ### POST A QUESTION
 
 * Require Authentication: True
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: POST
-    * URL: /questions
-    * Body: None
-
+    * URL: /api/questions
+    * Body:
+    ```json
+    {
+        "title":"Hello Workd!",
+        "body":"How would I fix this typo? It is difficult to figure out."
+    }
+    ```
+* RESPONSE
+    * Successful
+    ```json
+    {
+        "id":2,
+        "title":"Hello Workd!",
+        "body":"How would I fix this typo? It is difficult to figure out.",
+        "ownerId":1,
+    }
+    ```
+    * Validation Errors
+    ```json
+    {
+        "message":"Bad Request",
+        "errors":{
+            "title":"Must be at least 10 characters long",
+            "body":"Must be at least 20 character long"
+        }
+    }
+    ```
 ### UPDATE A QUESTION
 
 * Require Authentication: True
 * Requires Proper Authorization: Must be owner of a question
 * REQUEST
     * Method: PUT
-    * URL: /questions/:questionId
-    * Body: None
+    * URL: /api/questions/:questionId
+    * Body:
+    ```json
+    {
+            "title":"Hello World!",
+            "body":"The typo is fixed!"
+    }
+    ```
+* RESPONSE
+    * Successful
+    ```json
+    {
+        {
+            "Question":{
+                "id": 1,
+                "title":"Hello World!",
+                "body":"The typo is fixed!",
+                "ownerId":1
+            }
+        }
+    }
+    ```
+    * Validation Errors
+    ```json
+    {
+        "message":"Bad Request",
+        "errors":{
+            "title":"Must be at least 10 characters long",
+            "body":"Must be at least 20 character long"
+        }
+    }
+    ```
 
 ### DELETE A QUESTION
 
@@ -50,8 +131,22 @@
 * Requires Proper Authorization: Must be owner of a question
 * REQUEST
     * Method: DELETE
-    * URL: /questions/:questionId
+    * URL: /api/questions/:questionId
     * Body: None
+
+* RESPONSE
+    * Successful
+    ```json
+    {
+        "id":1
+    }
+    ```
+    * Question not found
+    ```json
+    {
+        "id":null
+    }
+    ```
 
 ## ANSWERS
 
@@ -60,7 +155,7 @@
 * Require Authentication: false
 * REQUEST
     * Method: GET
-    * URL: /questions/:questionId/answers
+    * URL: /api/questions/:questionId/answers
     * Body: None
 
 ### POST A ANSWER
@@ -69,7 +164,7 @@
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: POST
-    * URL: /questions/:questionId/answers
+    * URL: /api/questions/:questionId/answers
     * Body: None
 
 ### UPDATE A ANSWER
@@ -78,7 +173,7 @@
 * Requires Proper Authorization: Must be owner of the answer
 * REQUEST
     * Method: PUT
-    * URL: /answers/:answerId
+    * URL: /api/answers/:answerId
     * Body: None
 
 ### DELETE A ANSWER
@@ -87,7 +182,7 @@
 * Requires Proper Authorization: Must be owner of the answer
 * REQUEST
     * Method: DELETE
-    * URL: /answer/:answerId
+    * URL: /api/answer/:answerId
     * Body: None
 
 ## SAVES
@@ -98,16 +193,16 @@
 * Requires Proper Authorization: Must be logged in
 * REQUEST
     * Method: GET
-    * URL: /saves
+    * URL: /api/saves
     * Body: None
 * RESPONSE
     ```json
     {
-        "saved_questions":[
+        "Saved_Questions":[
             {
                 "id": 1,
-                "Title":"Hello Workd!",
-                "Body":"How would I fix this typo?"
+                "title":"Hello Workd!",
+                "body":"How would I fix this typo?"
             }
         ]
     }
@@ -120,22 +215,22 @@
 * Requires Proper Authorization:
 * REQUEST
     * Method: POST
-    * URL: /saves/:postId
+    * URL: /api/saves/:postId
     * Body: None
 
 * RESPONSE
     ```json
     {
-        "saved_questions":[
+        "Saved_Questions":[
             {
                 "id": 1,
-                "Title":"Hello Workd!",
-                "Body":"How would I fix this typo?"
+                "title":"Hello Workd!",
+                "body":"How would I fix this typo?"
             },
             {
                 "id": 2,
-                "Title":"Hedlo Workd!",
-                "Body":"How would I fix this typo?"
+                "title":"Hedlo Workd!",
+                "body":"How would I fix this typo?"
             }
         ]
     }
@@ -147,10 +242,19 @@
 * Requires Proper Authorization: Owner of the post
 * REQUEST
     * Method: DELETE
-    * URL: /saves/:postId
+    * URL: /api/saves/:postId
     * Body: None
 
 ## TOPICS
+
+### GET ALL TAGS
+
+* Require Authentication: True
+* Requires Proper Authorization: Is logged in
+* REQUEST
+    * Method: GET
+    * URL: /api/tags
+    * Body: None
 
 ### GET TAGS FOR A POST
 
@@ -158,7 +262,7 @@
 * Requires Proper Authorization: Owner of the post
 * REQUEST
     * Method: GET
-    * URL: /questions/:questionId/tags
+    * URL: /api/questions/:questionId/tags
     * Body: None
 
 ### ADD TAGS TO A POST
@@ -167,7 +271,7 @@
 * Requires Proper Authorization: Owner of the post
 * REQUEST
     * Method: POST
-    * URL: /questions/:questionId/tags
+    * URL: /api/questions/:questionId/tags
     * Body: None
 
 ### REMOVE A TAG FROM A POST
@@ -176,5 +280,5 @@
 * Requires Proper Authorization: Owner of the post
 * REQUEST
     * Method: DELETE
-    * URL: /questions/:questionId/tags
+    * URL: /api/questions/:questionId/tags
     * Body: None

@@ -13,12 +13,12 @@
 * If I enter invalid data, I want the website to inform me of the errors and retain valid entries for correction so that I can retry without re-entering all information. 
 
 ### Demo User
-* As a registered and unauthorized user, I want an easy-to-find Demo User button on the `/signup` and `/login` pages. 
+* As a registered and unauthorized user, I want an easy-to-find Demo User button on the `/login` page. 
 * When I am on either page:
-* Clicking the Demo User button should log me in and grant access to the site's features as a typical user so that I can explore the site's functionality without registering or logging in manually. 
+* Clicking the Demo User button should log me in and grant me access to the site's features as a typical user so that I can explore the site's functionality without registering or logging in manually. 
 
 ### Log Out
-* As a logged-in user, I want to log out via an accessible button in the navigation bar. While on any page, I should be able to click on a log out button to securely log out of my account and be redirected appropriately so that I can keep my information secure and logout whenever necessary. 
+* As a logged-in user, I want to log out using an accessible button in the navigation bar. While on any page, I should be able to click on a log-out button to securely log out of my account and be redirected appropriately so that I can keep my information secure and log out whenever necessary. 
 
 ## Questions
 
